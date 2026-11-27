@@ -25,7 +25,9 @@ class GoogleSheetsService:
         try:
             if not credentials_path or not spreadsheet_url:
                 load_dotenv()
-            credentials_path = credentials_path or os.getenv("GOOGLE_SHEETS_CREDENTIALS")
+            credentials_path = credentials_path or os.getenv(
+                "GOOGLE_SHEETS_CREDENTIALS"
+            )
             spreadsheet_url = spreadsheet_url or os.getenv("GOOGLE_SHEETS_URL")
             if not credentials_path:
                 raise ValueError("Google Sheets credentials path is not configured.")
@@ -110,9 +112,7 @@ class GoogleSheetsService:
             raise ValueError("A range to clear is required.")
         try:
             self.get_worksheet(sheet).batch_clear([range])
-            logging.info(
-                "Cleared range %r in worksheet %r", range, sheet
-            )
+            logging.info("Cleared range %r in worksheet %r", range, sheet)
         except Exception:
             logging.exception(
                 "Error clearing range %r in worksheet %r",
@@ -153,7 +153,9 @@ class GoogleSheetsService:
             return values, pd.DataFrame()
         headers = [str(value).strip() for value in values[0]]
         if "Player Key" not in headers:
-            raise ValueError("The Contracts worksheet is missing the 'Player Key' header.")
+            raise ValueError(
+                "The Contracts worksheet is missing the 'Player Key' header."
+            )
         records = []
         for row_number, row in enumerate(values[1:], start=2):
             expanded = list(row) + [""] * max(0, len(headers) - len(row))
@@ -231,7 +233,10 @@ class GoogleSheetsService:
     ) -> None:
         worksheet = self.get_worksheet("Contracts")
         current_values = worksheet.get_all_values()
-        if expected_sheet_values is not None and current_values != expected_sheet_values:
+        if (
+            expected_sheet_values is not None
+            and current_values != expected_sheet_values
+        ):
             raise RuntimeError(
                 "The Contracts worksheet changed after the write preview. "
                 "Reload the sheet and review a fresh preview before writing."
@@ -242,7 +247,9 @@ class GoogleSheetsService:
         ]
         if plan.append_rows:
             if plan.append_start_row is None:
-                raise ValueError("The write plan is missing the new-row start position.")
+                raise ValueError(
+                    "The write plan is missing the new-row start position."
+                )
             requests.extend(
                 {
                     "range": f"A{plan.append_start_row + offset}:M{plan.append_start_row + offset}",

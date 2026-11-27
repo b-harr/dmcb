@@ -68,10 +68,14 @@ def owner_index(owners: pd.DataFrame) -> tuple[dict[str, str], set[str]]:
             values[key].add(owner)
 
     ambiguous = {key for key, names in values.items() if len(names) > 1}
-    return {key: next(iter(names)) for key, names in values.items() if len(names) == 1}, ambiguous
+    return {
+        key: next(iter(names)) for key, names in values.items() if len(names) == 1
+    }, ambiguous
 
 
-def _to_records_by_key(frame: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], set[str]]:
+def _to_records_by_key(
+    frame: pd.DataFrame,
+) -> tuple[dict[str, dict[str, Any]], set[str]]:
     if frame.empty:
         return {}, set()
     if "Player Key" not in frame:
@@ -98,8 +102,7 @@ def compare_contracts(
 ) -> pd.DataFrame:
     if selected_teams and "Team" in existing:
         selected_names = {
-            make_player_key(team.replace("-", " "))
-            for team in selected_teams
+            make_player_key(team.replace("-", " ")) for team in selected_teams
         }
         existing = existing[
             existing["Team"].fillna("").map(make_player_key).isin(selected_names)
@@ -117,7 +120,11 @@ def compare_contracts(
         key=season_sort,
     )
     existing_seasons = sorted(
-        (column for column in existing.columns if SEASON_PATTERN.fullmatch(str(column))),
+        (
+            column
+            for column in existing.columns
+            if SEASON_PATTERN.fullmatch(str(column))
+        ),
         key=season_sort,
     )
     seasons = (spotrac_seasons or existing_seasons)[:5]
@@ -135,7 +142,11 @@ def compare_contracts(
         owner = owner_by_key.get(key, "")
         owner_match = owner
         team = _clean(new_row.get("Team")) or _clean(old_row.get("Team"))
-        if key in duplicate_spotrac or key in duplicate_existing or key in duplicate_owners:
+        if (
+            key in duplicate_spotrac
+            or key in duplicate_existing
+            or key in duplicate_owners
+        ):
             status = "Ambiguous"
             seasons_to_report = seasons or [""]
             for season in seasons_to_report:
@@ -151,8 +162,14 @@ def compare_contracts(
             for season in seasons_to_report:
                 comparisons.append(
                     _comparison_row(
-                        player, key, owner, team, season,
-                        _clean(old_row.get(season)), "", "Waived",
+                        player,
+                        key,
+                        owner,
+                        team,
+                        season,
+                        _clean(old_row.get(season)),
+                        "",
+                        "Waived",
                         owner_match,
                     )
                 )
@@ -162,8 +179,14 @@ def compare_contracts(
             for season in seasons_to_report:
                 comparisons.append(
                     _comparison_row(
-                        player, key, owner, team, season, "",
-                        _clean(new_row.get(season)), "Signed",
+                        player,
+                        key,
+                        owner,
+                        team,
+                        season,
+                        "",
+                        _clean(new_row.get(season)),
+                        "Signed",
                         owner_match,
                     )
                 )
@@ -199,7 +222,14 @@ def compare_contracts(
                 status = "Changed"
             comparisons.append(
                 _comparison_row(
-                    player, key, owner, team, season, old_value, new_value, status,
+                    player,
+                    key,
+                    owner,
+                    team,
+                    season,
+                    old_value,
+                    new_value,
+                    status,
                     owner_match,
                 )
             )
@@ -325,11 +355,17 @@ def build_sheet_write_plan(
             for column_index, header in enumerate(headers):
                 if column_index == owner_column or header not in source:
                     continue
-                new_value = format_contract_value(source[header]) if header in season_columns else _clean(source[header])
+                new_value = (
+                    format_contract_value(source[header])
+                    if header in season_columns
+                    else _clean(source[header])
+                )
                 if not new_value:
                     continue
                 old_value = _clean(current_values[column_index])
-                if header in season_columns and normalized_contract_value(old_value) == normalized_contract_value(new_value):
+                if header in season_columns and normalized_contract_value(
+                    old_value
+                ) == normalized_contract_value(new_value):
                     continue
                 if old_value == new_value:
                     continue

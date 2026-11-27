@@ -6,6 +6,7 @@ sys.path.append(base_dir)
 
 from dmcb.services.spotrac import scrape_teams
 
+
 def main():
     nba_contracts = scrape_teams()
     print(nba_contracts)

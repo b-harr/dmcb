@@ -26,8 +26,8 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
         logging.FileHandler(log_path, mode="a", encoding="utf-8"),
-        logging.StreamHandler(sys.stdout)
-    ]
+        logging.StreamHandler(sys.stdout),
+    ],
 )
 
 NUMERIC_COLUMNS = ["PTS", "TRB", "AST", "STL", "BLK", "TOV", "PF", "G", "MP"]
@@ -43,14 +43,19 @@ def load_stats(input_csv: str) -> pd.DataFrame:
     except Exception as e:
         raise RuntimeError(f"Failed to load stats data from {input_csv}") from e
 
+
 def update_sheets(df: pd.DataFrame, sheet: str) -> None:
     if df.replace(r"^\s*$", pd.NA, regex=True).dropna(how="all").empty:
-        raise ValueError(f"Refusing to clear Google Sheets '{sheet}' with empty stats data")
+        raise ValueError(
+            f"Refusing to clear Google Sheets '{sheet}' with empty stats data"
+        )
 
     try:
         sheets_manager = GoogleSheetsService()
 
-        timestamp = logging.Formatter('%(asctime)s').format(logging.LogRecord("", 0, "", 0, "", [], None))
+        timestamp = logging.Formatter("%(asctime)s").format(
+            logging.LogRecord("", 0, "", 0, "", [], None)
+        )
         write_df = df.replace([pd.NA, None, float("inf"), float("-inf")], "").fillna("")
         timestamp_row = [
             f"Last updated {timestamp} by {sheets_manager.service_account_email} "
@@ -69,11 +74,14 @@ def update_sheets(df: pd.DataFrame, sheet: str) -> None:
 
         sheets_manager.write_data([timestamp_row], sheet, cell="A1")
         logging.info("Added timestamp to Google Sheets.")
-        sheets_manager.write_data([write_df.columns.tolist()] + write_df.values.tolist(), sheet, cell="A2")
+        sheets_manager.write_data(
+            [write_df.columns.tolist()] + write_df.values.tolist(), sheet, cell="A2"
+        )
         logging.info(f"Data successfully written to Google Sheets: {sheet}")
     except Exception as e:
         logging.exception("Failed to update Google Sheets '%s'", sheet)
         raise RuntimeError(f"Failed to update Google Sheets '{sheet}'") from e
+
 
 def main():
     df = load_stats(input_path)

@@ -17,9 +17,7 @@ def main() -> int:
     )
     application = QApplication(sys.argv)
     application.setApplicationName("DMCB Commissioner")
-    asset_root = Path(
-        getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2])
-    )
+    asset_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
     application.setWindowIcon(
         QIcon(str(asset_root / "icon.iconset" / "icon_512x512.png"))
     )

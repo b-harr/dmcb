@@ -95,7 +95,9 @@ class TestPullDetails(unittest.TestCase):
             self.assertEqual(os.listdir(directory), [])
 
     def test_403_stops_player_retries(self):
-        error = RuntimeError("403 Client Error: Forbidden for url 'https://example.com'")
+        error = RuntimeError(
+            "403 Client Error: Forbidden for url 'https://example.com'"
+        )
         with patch.object(pull_types, "scrape_players", side_effect=error) as scrape:
             with self.assertRaises(pull_types.ForbiddenScrapeError):
                 pull_types._scrape_player_with_retries("https://example.com")

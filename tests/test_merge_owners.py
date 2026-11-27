@@ -36,9 +36,7 @@ class TestMergeOwners(unittest.TestCase):
         self.assertIn("ambiguous-player", logs.output[0])
 
     def test_position_merge_accepts_duplicate_rows_with_the_same_owner(self):
-        contracts = pd.DataFrame(
-            {"Player Key": ["same-player", "same-player"]}
-        )
+        contracts = pd.DataFrame({"Player Key": ["same-player", "same-player"]})
         owners = pd.DataFrame(
             {
                 "Player Key": ["same-player", "same-player"],

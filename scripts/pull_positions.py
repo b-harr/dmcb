@@ -26,8 +26,8 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
         logging.FileHandler(log_path, mode="a", encoding="utf-8"),
-        logging.StreamHandler(sys.stdout)
-    ]
+        logging.StreamHandler(sys.stdout),
+    ],
 )
 
 
@@ -42,7 +42,9 @@ def merge_fantasy_owners(df: pd.DataFrame) -> pd.DataFrame:
         return df
 
     merged_df = df.copy()
-    if {"Player Key"}.issubset(merged_df.columns) and {"Player Key", "Owner"}.issubset(owners.columns):
+    if {"Player Key"}.issubset(merged_df.columns) and {"Player Key", "Owner"}.issubset(
+        owners.columns
+    ):
         owner_lookup, ambiguous_keys = owner_index(owners)
         if ambiguous_keys:
             logging.warning(
@@ -57,6 +59,7 @@ def merge_fantasy_owners(df: pd.DataFrame) -> pd.DataFrame:
     other_columns = [column for column in merged_df.columns if column != "Owner"]
     return merged_df[other_columns + ["Owner"]]
 
+
 def save_positions_data(df: pd.DataFrame, output_csv: str) -> None:
     if df is None or df.empty:
         raise ValueError(f"Refusing to save empty positions data to {output_csv}")
@@ -67,6 +70,7 @@ def save_positions_data(df: pd.DataFrame, output_csv: str) -> None:
     except Exception as e:
         logging.exception("Failed to save positions data to %s", output_csv)
         raise RuntimeError(f"Failed to save positions data to {output_csv}") from e
+
 
 def main():
     positions = get_positions()

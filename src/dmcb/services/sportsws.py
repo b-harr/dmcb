@@ -82,7 +82,9 @@ def _process_sportsws_data(frame: pd.DataFrame) -> pd.DataFrame:
         .apply(utils.make_player_key)
     )
     columns = ["Name", "Player Link", "Player Key", "Position"]
-    frame = frame[~frame["Player Key"].str.contains("placeholder", case=False, na=False)]
+    frame = frame[
+        ~frame["Player Key"].str.contains("placeholder", case=False, na=False)
+    ]
     return frame[columns].sort_values(by="Player Key").reset_index(drop=True)
 
 

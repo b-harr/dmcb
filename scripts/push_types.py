@@ -42,18 +42,24 @@ def load_contract_types(input_csv: str) -> pd.DataFrame:
         logging.info("Loaded contract types data from %s.", input_csv)
         return df
     except Exception as error:
-        raise RuntimeError(f"Failed to load contract types data from {input_csv}") from error
+        raise RuntimeError(
+            f"Failed to load contract types data from {input_csv}"
+        ) from error
 
 
 def update_sheets(df: pd.DataFrame, sheet: str) -> None:
     if df.replace(r"^\s*$", pd.NA, regex=True).dropna(how="all").empty:
-        raise ValueError(f"Refusing to clear Google Sheets '{sheet}' with empty contract types data")
+        raise ValueError(
+            f"Refusing to clear Google Sheets '{sheet}' with empty contract types data"
+        )
 
     try:
         sheets_manager = GoogleSheetsService()
 
         timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-        timestamp_row = [f"Last updated {timestamp} by {sheets_manager.service_account_email}"]
+        timestamp_row = [
+            f"Last updated {timestamp} by {sheets_manager.service_account_email}"
+        ]
         write_df = df.fillna("")
         write_values = [
             timestamp_row,

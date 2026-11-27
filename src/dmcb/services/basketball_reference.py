@@ -95,7 +95,9 @@ def get_stats(season_end_year: int) -> pd.DataFrame:
     return stats
 
 
-def available_cached_seasons(archive_directory: str = "data/archive/bbref") -> list[int]:
+def available_cached_seasons(
+    archive_directory: str = "data/archive/bbref",
+) -> list[int]:
     years = []
     for path in Path(archive_directory).glob("NBA_*_totals.csv"):
         match = re.match(r"NBA_(\d{4})_totals\.csv$", path.name)

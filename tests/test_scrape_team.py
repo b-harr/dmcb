@@ -6,8 +6,10 @@ sys.path.append(base_dir)
 
 from dmcb.services.spotrac import scrape_team
 
+
 def get_team(team: str = "san-antonio-spurs") -> str:
     return input(f"Enter team name (default: {team}): ") or team
+
 
 def main():
     team = get_team()

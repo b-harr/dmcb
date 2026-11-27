@@ -143,7 +143,9 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(tab)
         layout.addWidget(QLabel("Enter one Spotrac player URL per line:"))
         self.player_urls = QTextEdit()
-        self.player_urls.setPlaceholderText("https://www.spotrac.com/nba/player/_/id/...")
+        self.player_urls.setPlaceholderText(
+            "https://www.spotrac.com/nba/player/_/id/..."
+        )
         layout.addWidget(self.player_urls)
         controls = QHBoxLayout()
         fetch = QPushButton("Fetch player details")
@@ -170,9 +172,7 @@ class MainWindow(QMainWindow):
         controls.addWidget(QLabel("Basketball-Reference season end year:"))
         self.stats_year = QComboBox()
         latest_year = basketball_reference.latest_available_season()
-        self.stats_year.addItems(
-            [str(year) for year in range(latest_year, 1946, -1)]
-        )
+        self.stats_year.addItems([str(year) for year in range(latest_year, 1946, -1)])
         controls.addWidget(self.stats_year)
         stats = QPushButton("Fetch stats")
         stats.clicked.connect(self._fetch_stats)
@@ -246,7 +246,9 @@ class MainWindow(QMainWindow):
         on_success: Callable[[object], None],
     ) -> None:
         if self.current_job is not None and self.current_job.isRunning():
-            self.status_label.setText("A task is already running; wait for it to finish.")
+            self.status_label.setText(
+                "A task is already running; wait for it to finish."
+            )
             return
         self.status_label.setText(f"{label}…")
         job = Job(work)
@@ -303,7 +305,11 @@ class MainWindow(QMainWindow):
             )
             return owners, comparisons
 
-        self._run_job("Reading Google Sheets and comparing", read_and_compare, self._show_comparison)
+        self._run_job(
+            "Reading Google Sheets and comparing",
+            read_and_compare,
+            self._show_comparison,
+        )
 
     def _show_comparison(self, result: object) -> None:
         owners, comparisons = result
@@ -311,7 +317,9 @@ class MainWindow(QMainWindow):
         self.comparisons = comparisons
         owner_lookup, _ = reconciliation.owner_index(owners)
         self.contracts = self.contracts.copy()
-        self.contracts["Owner"] = self.contracts["Player Key"].map(owner_lookup).fillna("")
+        self.contracts["Owner"] = (
+            self.contracts["Player Key"].map(owner_lookup).fillna("")
+        )
         self.contracts["Owner Match"] = self.contracts["Owner"]
         self.contracts["Owner Source"] = self.contracts["Owner"].map(
             lambda owner: OWNER_SOURCE if owner else ""
@@ -320,7 +328,9 @@ class MainWindow(QMainWindow):
         self._populate_table(self.comparison_table, comparisons, enable_sorting=False)
         self.contract_views.setCurrentWidget(self.comparison_table)
         discrepant = int(comparisons["Status"].ne("Unchanged").sum())
-        self.status_label.setText(f"Comparison complete: {discrepant} discrepancy/status row(s).")
+        self.status_label.setText(
+            f"Comparison complete: {discrepant} discrepancy/status row(s)."
+        )
 
     def _prepare_sheet_write(self) -> None:
         if self.contracts is None:
@@ -335,7 +345,9 @@ class MainWindow(QMainWindow):
             raw_values, plan = manager.build_write_plan(self.contracts, owners)
             return raw_values, plan
 
-        self._run_job("Preparing Sheets write preview", make_plan, self._confirm_sheet_write)
+        self._run_job(
+            "Preparing Sheets write preview", make_plan, self._confirm_sheet_write
+        )
 
     def _confirm_sheet_write(self, result: object) -> None:
         raw_values, plan = result
@@ -385,7 +397,11 @@ class MainWindow(QMainWindow):
             row_number = plan.append_start_row + offset
             for column_index, value in enumerate(row):
                 if value:
-                    header = headers[column_index] if column_index < len(headers) else f"Column {column_index + 1}"
+                    header = (
+                        headers[column_index]
+                        if column_index < len(headers)
+                        else f"Column {column_index + 1}"
+                    )
                     preview_rows.append(
                         ("Append", f"{header} (row {row_number})", "", value)
                     )
@@ -418,7 +434,9 @@ class MainWindow(QMainWindow):
             )
             return backup
 
-        self._run_job("Backing up and writing to Sheets", back_up_and_write, self._write_complete)
+        self._run_job(
+            "Backing up and writing to Sheets", back_up_and_write, self._write_complete
+        )
 
     def _write_complete(self, result: object) -> None:
         self.status_label.setText(f"Sheets updated. Backup saved to {result}")

@@ -158,7 +158,11 @@ class TestSpotracServices(unittest.TestCase):
         )
         url = "https://www.spotrac.com/nba/player/_/id/12345/test-player"
         with (
-            patch.object(spotrac.utils, "_fetch_page", return_value=BeautifulSoup("", "html.parser")),
+            patch.object(
+                spotrac.utils,
+                "_fetch_page",
+                return_value=BeautifulSoup("", "html.parser"),
+            ),
             patch.object(
                 spotrac,
                 "_extract_player_details",
@@ -191,7 +195,9 @@ class TestSpotracServices(unittest.TestCase):
         with patch.object(spotrac, "scrape_players", return_value=source) as scrape:
             result = spotrac.scrape_player_details([f" {player_url} "])
 
-        self.assertEqual(result.columns.tolist(), [*PLAYER_DETAIL_COLUMNS, "Data Source"])
+        self.assertEqual(
+            result.columns.tolist(), [*PLAYER_DETAIL_COLUMNS, "Data Source"]
+        )
         self.assertEqual(result.iloc[0]["Drafted"], "")
         self.assertEqual(result.iloc[0]["Country"], "USA")
         scrape.assert_called_once()
@@ -318,7 +324,7 @@ class TestBasketballReferenceService(unittest.TestCase):
     def test_stats_raises_when_basketball_reference_returns_no_rows(self):
         with (
             patch.object(
-            basketball_reference, "scrape_bbref_stats", return_value=pd.DataFrame()
+                basketball_reference, "scrape_bbref_stats", return_value=pd.DataFrame()
             ),
             self.assertRaisesRegex(
                 RuntimeError, "Basketball-Reference returned no stats"
@@ -356,9 +362,10 @@ class TestBasketballReferenceService(unittest.TestCase):
         with patch("dmcb.utils._fetch_page", return_value=soup) as fetch_page:
             stats = basketball_reference.scrape_bbref_stats(2026)
 
-        self.assertEqual(stats.columns.tolist(), [
-            "Player", "Pos", "Age", "Tm", "Player Link", "Team Link"
-        ])
+        self.assertEqual(
+            stats.columns.tolist(),
+            ["Player", "Pos", "Age", "Tm", "Player Link", "Team Link"],
+        )
         self.assertEqual(stats.iloc[0]["Player"], "A Player")
         self.assertEqual(
             stats.iloc[0]["Player Link"],
@@ -374,7 +381,10 @@ class TestBasketballReferenceService(unittest.TestCase):
 
     def test_stats_scraper_reports_missing_table(self):
         with (
-            patch("dmcb.utils._fetch_page", return_value=BeautifulSoup("<html></html>", "html.parser")),
+            patch(
+                "dmcb.utils._fetch_page",
+                return_value=BeautifulSoup("<html></html>", "html.parser"),
+            ),
             self.assertRaisesRegex(
                 ValueError,
                 r"Basketball-Reference stats table 'totals_stats' was not found for season 2026",
@@ -690,7 +700,10 @@ class TestContractReconciliation(unittest.TestCase):
 
         plan = reconciliation.build_sheet_write_plan(scraped, raw_sheet, owners)
 
-        self.assertEqual([(update.cell, update.value) for update in plan.updates], [("I2", "$2000000")])
+        self.assertEqual(
+            [(update.cell, update.value) for update in plan.updates],
+            [("I2", "$2000000")],
+        )
         self.assertEqual(len(plan.append_rows), 1)
         self.assertEqual(plan.append_start_row, 3)
         self.assertEqual(plan.append_rows[0][12], "New Owner")
@@ -698,9 +711,19 @@ class TestContractReconciliation(unittest.TestCase):
 
     def test_write_plan_reports_duplicate_sheet_keys_instead_of_guessing(self):
         headers = [
-            "Player", "Player Link", "Player Key", "Team", "Team Link",
-            "Position", "Age", "2026-27", "2027-28", "2028-29",
-            "2029-30", "2030-31", "Owner",
+            "Player",
+            "Player Link",
+            "Player Key",
+            "Team",
+            "Team Link",
+            "Position",
+            "Age",
+            "2026-27",
+            "2027-28",
+            "2028-29",
+            "2029-30",
+            "2030-31",
+            "Owner",
         ]
         raw_sheet = [
             headers,
@@ -779,7 +802,9 @@ class TestContractReconciliation(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(RuntimeError, "changed after the write preview"):
-            service.apply_write_plan(plan, expected_sheet_values=[["Player Key"], ["old"]])
+            service.apply_write_plan(
+                plan, expected_sheet_values=[["Player Key"], ["old"]]
+            )
         self.assertFalse(service.sheet.sheet.updated)
 
     def test_sheets_service_writes_and_clears_canonical_ranges(self):

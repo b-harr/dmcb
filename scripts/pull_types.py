@@ -56,11 +56,18 @@ def get_player_urls_to_scrape(
         if re.fullmatch(r"\d{4}-\d{2}", str(column))
     ]
     if season_columns:
-        first_values = contracts[season_columns[0]].astype("string").str.strip().str.casefold()
+        first_values = (
+            contracts[season_columns[0]].astype("string").str.strip().str.casefold()
+        )
         contracts = contracts.loc[~first_values.eq("two-way").fillna(False)]
 
     source_links = (
-        contracts["Player Link"].dropna().astype(str).str.strip().drop_duplicates().tolist()
+        contracts["Player Link"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+        .drop_duplicates()
+        .tolist()
     )
     source_links = [link for link in source_links if link]
 
@@ -140,9 +147,13 @@ def _upsert_contract_details(
         "Drafted": details.get("Drafted", ""),
     }
 
-    matching_rows = contract_types["Player Link"].astype("string").str.strip().eq(player_url)
+    matching_rows = (
+        contract_types["Player Link"].astype("string").str.strip().eq(player_url)
+    )
     if matching_rows.any():
-        contract_types.loc[matching_rows, OUTPUT_COLUMNS] = [row[column] for column in OUTPUT_COLUMNS]
+        contract_types.loc[matching_rows, OUTPUT_COLUMNS] = [
+            row[column] for column in OUTPUT_COLUMNS
+        ]
     else:
         contract_types = pd.concat(
             [contract_types, pd.DataFrame([row], columns=OUTPUT_COLUMNS)],
@@ -183,7 +194,9 @@ def main() -> pd.DataFrame:
     logging.info("Found %s players missing a Signed Using value", len(urls_to_scrape))
     _save_contract_types(contract_types)
     if not urls_to_scrape:
-        return contract_types.sort_values("Player Key", kind="stable", na_position="last").reset_index(drop=True)
+        return contract_types.sort_values(
+            "Player Key", kind="stable", na_position="last"
+        ).reset_index(drop=True)
 
     source_players = (
         contracts.dropna(subset=["Player Link"])
@@ -236,7 +249,9 @@ def main() -> pd.DataFrame:
         logging.error(message)
         raise RuntimeError(message)
 
-    return contract_types.sort_values("Player Key", kind="stable", na_position="last").reset_index(drop=True)
+    return contract_types.sort_values(
+        "Player Key", kind="stable", na_position="last"
+    ).reset_index(drop=True)
 
 
 if __name__ == "__main__":

@@ -7,8 +7,11 @@ sys.path.append(base_dir)
 from dmcb.services.spotrac import scrape_player
 
 
-def get_url(url: str = "https://www.spotrac.com/nba/player/_/id/82196/victor-wembanyama") -> str:
+def get_url(
+    url: str = "https://www.spotrac.com/nba/player/_/id/82196/victor-wembanyama",
+) -> str:
     return input(f"Enter player url (default: {url}): ") or url
+
 
 def main():
     url = get_url()

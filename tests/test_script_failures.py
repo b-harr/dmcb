@@ -51,7 +51,10 @@ class TestPushFailures(unittest.TestCase):
         )
 
         for script in scripts:
-            with self.subTest(script=script), tempfile.TemporaryDirectory() as directory:
+            with (
+                self.subTest(script=script),
+                tempfile.TemporaryDirectory() as directory,
+            ):
                 result = subprocess.run(
                     [sys.executable, os.path.join(base_dir, "scripts", script)],
                     cwd=directory,
@@ -128,7 +131,9 @@ class TestPushFailures(unittest.TestCase):
 
 class TestPullFailures(unittest.TestCase):
     def test_contract_scrape_failures_are_raised(self):
-        with patch.object(pull_contracts, "scrape_teams", side_effect=OSError("offline")):
+        with patch.object(
+            pull_contracts, "scrape_teams", side_effect=OSError("offline")
+        ):
             with self.assertRaisesRegex(RuntimeError, "Failed to scrape contracts"):
                 pull_contracts.scrape_all()
 
@@ -138,7 +143,9 @@ class TestPullFailures(unittest.TestCase):
 
     def test_contract_owner_read_failure_is_raised(self):
         with patch.object(pull_contracts, "GoogleSheetsService") as manager_factory:
-            manager_factory.return_value.read_data.side_effect = OSError("Sheets unavailable")
+            manager_factory.return_value.read_data.side_effect = OSError(
+                "Sheets unavailable"
+            )
             with self.assertRaisesRegex(RuntimeError, "Could not read owner data"):
                 pull_contracts.get_owners()
 

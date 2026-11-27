@@ -12,22 +12,28 @@ from dmcb.utils import make_title_case
 def ask_team(team: str = "atlanta-hawks") -> str:
     return input(f"Enter team name (default: {team}): ") or team
 
+
 def get_contracts(team: str) -> pd.DataFrame:
     return scrape_team(team)
+
 
 def list_urls(df: pd.DataFrame) -> list[str]:
     return df["Player Link"].to_list()
 
+
 def get_all_details(urls: list[str]) -> pd.DataFrame:
     return scrape_players(urls)
+
 
 def format_signed(df: pd.DataFrame) -> pd.DataFrame:
     df["Signed Using"] = df["Signed Using"].apply(make_title_case)
     return df
 
+
 def print_df(df: pd.DataFrame) -> None:
     print("Contract details: ")
     print(df)
+
 
 def main():
     team_name = ask_team()

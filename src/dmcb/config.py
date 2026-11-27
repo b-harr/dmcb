@@ -29,5 +29,8 @@ class AppConfig:
         elif os.name == "nt":
             root = Path(os.getenv("LOCALAPPDATA", Path.home())) / "DMCB"
         else:
-            root = Path(os.getenv("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "dmcb"
+            root = (
+                Path(os.getenv("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+                / "dmcb"
+            )
         return root / "backups"

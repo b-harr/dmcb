@@ -18,32 +18,64 @@ PLAYER_KEY_OVERRIDES = {
     "oliviermaxence-prosper": "olivier-maxence-prosper",
     "herbert-jones": "herb-jones",
     "tristan-dasilva": "tristan-da-silva",
-    #"yang-hansen": "hansen-yang",
+    # "yang-hansen": "hansen-yang",
 }
 
-CAPITALIZED_WORDS = {
-    "la", "rfa", "ufa", "mle", "na"
-}
+CAPITALIZED_WORDS = {"la", "rfa", "ufa", "mle", "na"}
 MINOR_WORDS = {
-    "a", "an", "the", "and", "or",
-    "in", "on", "of", "for", "to",
-    "by", "with", "at", "vs",
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "in",
+    "on",
+    "of",
+    "for",
+    "to",
+    "by",
+    "with",
+    "at",
+    "vs",
 }
 HYPHENATED_WORDS = {
-    "non", "mid", "bi", "re",
+    "non",
+    "mid",
+    "bi",
+    "re",
 }
 
 TEAMS = {
-    "atlanta-hawks", "boston-celtics", "brooklyn-nets",
-    "charlotte-hornets", "chicago-bulls", "cleveland-cavaliers",
-    "dallas-mavericks", "denver-nuggets", "detroit-pistons",
-    "golden-state-warriors", "houston-rockets", "indiana-pacers",
-    "la-clippers", "los-angeles-lakers", "memphis-grizzlies",
-    "miami-heat", "milwaukee-bucks", "minnesota-timberwolves",
-    "new-orleans-pelicans", "new-york-knicks", "oklahoma-city-thunder",
-    "orlando-magic", "philadelphia-76ers", "phoenix-suns",
-    "portland-trail-blazers", "sacramento-kings", "san-antonio-spurs",
-    "toronto-raptors", "utah-jazz", "washington-wizards",
+    "atlanta-hawks",
+    "boston-celtics",
+    "brooklyn-nets",
+    "charlotte-hornets",
+    "chicago-bulls",
+    "cleveland-cavaliers",
+    "dallas-mavericks",
+    "denver-nuggets",
+    "detroit-pistons",
+    "golden-state-warriors",
+    "houston-rockets",
+    "indiana-pacers",
+    "la-clippers",
+    "los-angeles-lakers",
+    "memphis-grizzlies",
+    "miami-heat",
+    "milwaukee-bucks",
+    "minnesota-timberwolves",
+    "new-orleans-pelicans",
+    "new-york-knicks",
+    "oklahoma-city-thunder",
+    "orlando-magic",
+    "philadelphia-76ers",
+    "phoenix-suns",
+    "portland-trail-blazers",
+    "sacramento-kings",
+    "san-antonio-spurs",
+    "toronto-raptors",
+    "utah-jazz",
+    "washington-wizards",
 }
 
 
@@ -64,6 +96,7 @@ def make_player_key(name: str) -> str:
         return PLAYER_KEY_OVERRIDES[key]
 
     return key
+
 
 def make_title_case(text: str) -> str:
     # Split the text into words by spaces or hyphens
@@ -87,7 +120,9 @@ def make_title_case(text: str) -> str:
 
         # Handle minor words
         elif word in MINOR_WORDS:
-            formatted_words.append(word if i != 0 and i != len(words) - 1 else word.capitalize())
+            formatted_words.append(
+                word if i != 0 and i != len(words) - 1 else word.capitalize()
+            )
 
         # Capitalize alphabetic words; retain numbers
         else:
@@ -103,7 +138,10 @@ def make_title_case(text: str) -> str:
 
     return title_text
 
-def _fetch_page(url: str, session: requests.Session | None = None) -> BeautifulSoup | None:
+
+def _fetch_page(
+    url: str, session: requests.Session | None = None
+) -> BeautifulSoup | None:
     try:
         if session is None:
             response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
@@ -112,7 +150,10 @@ def _fetch_page(url: str, session: requests.Session | None = None) -> BeautifulS
         response.raise_for_status()
     except requests.RequestException as e:
         logging.error(f"Error fetching {url}: {e}")
-        if isinstance(e, requests.HTTPError) and getattr(e.response, "status_code", None) == 403:
+        if (
+            isinstance(e, requests.HTTPError)
+            and getattr(e.response, "status_code", None) == 403
+        ):
             raise
         return None
     return BeautifulSoup(response.content, "html.parser")
