@@ -39,7 +39,7 @@ def scrape_team(
 
     tables = [
         table
-        for table_id in ("dataTable-active", "dataTable-pending")
+        for table_id in ("table_active", "dataTable-pending")
         if (table := soup.find("table", {"id": table_id})) is not None
     ]
     if not tables:
