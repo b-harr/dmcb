@@ -83,7 +83,7 @@ class TestSpotracServices(unittest.TestCase):
 
     def test_team_scraper_reports_missing_header_with_team_and_url(self):
         page = BeautifulSoup(
-            '<table id="table_active"><tbody></tbody></table>',
+            '<table id="dataTable-active"><tbody></tbody></table>',
             "html.parser",
         )
         with (
@@ -98,7 +98,7 @@ class TestSpotracServices(unittest.TestCase):
     def test_team_scraper_wraps_malformed_row_with_team_context(self):
         page = BeautifulSoup(
             """
-            <table id="table_active">
+            <table id="dataTable-active">
               <thead><tr><th>Player</th><th>2026-27</th></tr></thead>
               <tbody><tr><td></td><td>$1,000,000</td></tr></tbody>
             </table>
