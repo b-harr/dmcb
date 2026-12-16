@@ -39,7 +39,7 @@ def scrape_team(
 
     tables = [
         table
-        for table_id in ("table_active", "dataTable-pending")
+        for table_id in ("table_active", "table_pending")
         if (table := soup.find("table", {"id": table_id})) is not None
     ]
     if not tables:
@@ -53,7 +53,7 @@ def scrape_team(
         raise ValueError(
             f"Spotrac contract table is missing its header for team {team} at {url}."
         )
-    headers = [header.get_text(strip=True) for header in header_row.find_all("th")]
+    headers = [header.get_text(" ", strip=True) for header in header_row.find_all("th")]
     if not headers or not any(
         header.casefold().startswith("player") for header in headers
     ):
@@ -65,7 +65,9 @@ def scrape_team(
         raise ValueError(
             f"Spotrac contract table is missing its body for team {team} at {url}."
         )
-    season_headers = [header for header in headers if header.startswith("20")]
+    season_headers = [
+        header for header in headers if re.fullmatch(r"20\d{2}-\d{2}", header)
+    ]
     if season_limit is not None:
         season_headers = season_headers[:season_limit]
 
@@ -271,6 +273,24 @@ def _extract_team_contracts(
     table: BeautifulSoup,
     season_limit: int | None = 5,
 ) -> list[list[str | None]]:
+    headers = [header.get_text(" ", strip=True) for header in table.select("thead th")]
+    position_index = next(
+        (
+            index
+            for index, header in enumerate(headers)
+            if header.casefold() in {"pos", "position"}
+        ),
+        None,
+    )
+    age_index = next(
+        (index for index, header in enumerate(headers) if header.casefold() == "age"),
+        None,
+    )
+    season_indexes = [
+        index
+        for index, header in enumerate(headers)
+        if re.fullmatch(r"20\d{2}-\d{2}", header)
+    ]
     data: list[list[str | None]] = []
     for row_number, row in enumerate(table.select("tbody tr"), start=1):
         cells = row.find_all("td")
@@ -285,30 +305,55 @@ def _extract_team_contracts(
             raise ValueError(f"contract row {row_number} is missing the player name")
         link = player_link["href"] if player_link else None
         position_age = player_cell.select_one("div.text-muted")
-        if position_age is not None:
+        if position_index is not None and age_index is not None:
+            if max(position_index, age_index) >= len(cells):
+                raise ValueError(
+                    f"contract row {row_number} is missing position or age"
+                )
+            position = cells[position_index].get_text(strip=True) or None
+            age = cells[age_index].get_text(strip=True) or None
+        elif position_age is not None:
             match = re.search(
                 r"\(([^,]+),\s*(\d+)\)", position_age.get_text(strip=True)
             )
             position, age = match.groups() if match else (None, None)
-            contract_cells = cells[1:]
         else:
             position = cells[1].get("data-export", "").strip() or None
             age = cells[2].get("data-export", "").strip() or None
-            contract_cells = cells[3:]
 
-        def get_contract_value(cell: BeautifulSoup) -> str | None:
+        def get_contract_value(cell: BeautifulSoup | None) -> str | None:
+            if cell is None:
+                return None
             export_value = cell.get("data-export", "").strip() or None
             pill = cell.select_one(".pill-start")
             pill_value = pill.get_text(strip=True) if pill else None
             for status in ("UFA", "RFA", "Two-Way", "Exhibit 10", "Exhibit 9"):
                 if pill_value and pill_value.startswith(status):
                     return status
+            spotrac_status = cell.select_one(".yv-fa, .yv-word")
+            if spotrac_status is not None:
+                status = spotrac_status.get_text(strip=True)
+                if status in {"UFA", "RFA", "Two-Way", "Exhibit 10", "Exhibit 9"}:
+                    return status
             if export_value == "0":
                 return "$0"
+            amount = cell.select_one(".yv-amt")
+            if amount is not None:
+                amount_text = amount.get_text(strip=True).rstrip("+")
+                if amount_text.startswith("$"):
+                    return amount_text.replace(",", "")
             if pill_value and pill_value.startswith("$"):
                 return pill_value.replace(",", "")
             return None
 
+        if season_indexes:
+            if any(index >= len(cells) for index in season_indexes):
+                raise ValueError(f"contract row {row_number} is missing a season cell")
+            contract_cells = [cells[index] for index in season_indexes]
+        elif position_age is not None:
+            contract_cells = cells[1:]
+        else:
+            contract_cells = cells[3:]
         values = [get_contract_value(cell) for cell in contract_cells]
         if season_limit is not None:
             values = values[:season_limit]

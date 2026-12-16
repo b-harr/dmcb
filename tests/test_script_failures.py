@@ -149,6 +149,32 @@ class TestPullFailures(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Could not read owner data"):
                 pull_contracts.get_owners()
 
+    def test_contract_main_uses_owned_sheet_for_owner_assignments(self):
+        contracts = pd.DataFrame(
+            {
+                "Player": ["Cameron Thomas"],
+                "Player Key": ["cameron-thomas"],
+                "Team": ["Utah Jazz"],
+            }
+        )
+        owners = pd.DataFrame({"Player Key": ["cameron-thomas"], "Owner": ["Sam"]})
+        with (
+            patch.object(pull_contracts, "update_owners", return_value=owners),
+            patch.object(pull_contracts, "scrape_all", return_value=contracts),
+            patch.object(pull_contracts, "process_data", side_effect=lambda data: data),
+            patch.object(
+                pull_contracts,
+                "get_owners",
+                return_value=pd.DataFrame({"Player Key": [], "Owner": []}),
+            ) as get_owners,
+            patch.object(pull_contracts, "save_data") as save_data,
+            patch.object(pull_contracts, "save_owned"),
+        ):
+            pull_contracts.main()
+
+        get_owners.assert_not_called()
+        self.assertEqual(save_data.call_args.args[0]["Owner"].tolist(), ["Sam"])
+
     def test_contract_processing_and_save_reject_failures(self):
         with self.assertRaises(ValueError):
             pull_contracts.process_data(pd.DataFrame())

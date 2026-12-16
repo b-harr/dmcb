@@ -82,11 +82,12 @@ def process_data(df: pd.DataFrame) -> pd.DataFrame:
         raise RuntimeError("Failed to process contract data") from e
 
 
-def update_owners():
+def update_owners() -> pd.DataFrame:
     output = os.path.join("data", "dmcb_owners.csv")
     owners = GoogleSheetsService().read_owners()
     owners = owners[["Player", "Player Key", "Owner"]].sort_values("Player Key")
     owners.to_csv(output, index=False)
+    return owners
 
 
 def get_owners(sheet="Contracts") -> pd.DataFrame:
@@ -167,10 +168,9 @@ def save_data(df: pd.DataFrame, output_csv: str) -> None:
 
 
 def main():
-    update_owners()
+    owners = update_owners()
     contracts = scrape_all()
     contracts = process_data(contracts)
-    owners = get_owners(sheet="Contracts")
     data = merge_owners(contracts, owners)
     save_data(data, output_path)
     save_owned(data, owned_output_path)
