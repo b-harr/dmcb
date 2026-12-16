@@ -95,6 +95,65 @@ class TestSpotracServices(unittest.TestCase):
         ):
             spotrac.scrape_team("boston-celtics")
 
+    def test_team_scraper_reads_pending_table(self):
+        page = BeautifulSoup(
+            """
+            <table id="table_pending">
+              <thead><tr><th>Player</th><th>2026-27</th></tr></thead>
+              <tbody><tr>
+                <td data-export="Test Player">
+                  <a href="/nba/player/_/id/1/test-player">Test Player</a>
+                  <div class="text-muted">(G, 25)</div>
+                </td>
+                <td><span class="pill-start">$1,000,000</span></td>
+              </tr></tbody>
+            </table>
+            """,
+            "html.parser",
+        )
+        with patch.object(spotrac.utils, "_fetch_page", return_value=page):
+            result = spotrac.scrape_team("boston-celtics")
+
+        self.assertEqual(result["Player"].tolist(), ["Test Player"])
+
+    def test_team_scraper_reads_current_spotrac_table_layout(self):
+        page = BeautifulSoup(
+            """
+            <table id="table_active">
+              <thead><tr>
+                <th>PLAYER (15 + 3 TW)</th><th>Pos</th><th>Age</th>
+                <th>TRADE RESTR.</th><th>EXT. ELIG.</th>
+                <th>2026-27</th><th>2027-28</th><th>2028-29</th>
+              </tr></thead>
+              <tbody><tr>
+                <td><div class="cap-player-identity">
+                  <a class="cap-player-name" href="https://www.spotrac.com/nba/player/_/id/1/test-player">Test Player</a>
+                </div></td>
+                <td>G</td><td>25</td><td>—</td><td>—</td>
+                <td><span class="yv-amt">$1,000,000</span></td>
+                <td><span class="yv-fa">UFA</span></td>
+                <td><span class="yv-word">Two-Way</span></td>
+              </tr></tbody>
+            </table>
+            """,
+            "html.parser",
+        )
+        with patch.object(spotrac.utils, "_fetch_page", return_value=page):
+            result = spotrac.scrape_team("boston-celtics")
+
+        self.assertEqual(
+            result.iloc[0].tolist(),
+            [
+                "Test Player",
+                "https://www.spotrac.com/nba/player/_/id/1/test-player",
+                "G",
+                "25",
+                "$1000000",
+                "UFA",
+                "Two-Way",
+            ],
+        )
+
     def test_team_scraper_wraps_malformed_row_with_team_context(self):
         page = BeautifulSoup(
             """
@@ -141,6 +200,16 @@ class TestSpotracServices(unittest.TestCase):
             ["2023-24", "2024-25", "2025-26", "2026-27", "2027-28"],
         )
         self.assertEqual(result.displayed.iloc[0]["Player Key"], "test-player")
+        self.assertEqual(
+            result.all_years.iloc[0]["Player Link"], "https://example.test/player"
+        )
+        self.assertEqual(result.all_years.iloc[0]["Team"], "Boston Celtics")
+        self.assertEqual(
+            result.all_years.iloc[0]["Team Link"],
+            "https://www.spotrac.com/nba/boston-celtics/yearly",
+        )
+        self.assertEqual(result.all_years.iloc[0]["Position"], "G")
+        self.assertEqual(result.all_years.iloc[0]["Age"], "25")
 
     def test_contract_scrape_rejects_empty_or_unknown_team_selection(self):
         with self.assertRaises(ValueError):
