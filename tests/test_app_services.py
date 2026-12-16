@@ -83,7 +83,7 @@ class TestSpotracServices(unittest.TestCase):
 
     def test_team_scraper_reports_missing_header_with_team_and_url(self):
         page = BeautifulSoup(
-            '<table id="dataTable-active"><tbody></tbody></table>',
+            '<table id="table_active"><tbody></tbody></table>',
             "html.parser",
         )
         with (
@@ -95,10 +95,31 @@ class TestSpotracServices(unittest.TestCase):
         ):
             spotrac.scrape_team("boston-celtics")
 
+    def test_team_scraper_reads_pending_table(self):
+        page = BeautifulSoup(
+            """
+            <table id="table_pending">
+              <thead><tr><th>Player</th><th>2026-27</th></tr></thead>
+              <tbody><tr>
+                <td data-export="Test Player">
+                  <a href="/nba/player/_/id/1/test-player">Test Player</a>
+                  <div class="text-muted">(G, 25)</div>
+                </td>
+                <td><span class="pill-start">$1,000,000</span></td>
+              </tr></tbody>
+            </table>
+            """,
+            "html.parser",
+        )
+        with patch.object(spotrac.utils, "_fetch_page", return_value=page):
+            result = spotrac.scrape_team("boston-celtics")
+
+        self.assertEqual(result["Player"].tolist(), ["Test Player"])
+
     def test_team_scraper_wraps_malformed_row_with_team_context(self):
         page = BeautifulSoup(
             """
-            <table id="dataTable-active">
+            <table id="table_active">
               <thead><tr><th>Player</th><th>2026-27</th></tr></thead>
               <tbody><tr><td></td><td>$1,000,000</td></tr></tbody>
             </table>
