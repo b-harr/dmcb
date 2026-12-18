@@ -1,5 +1,5 @@
 Player,Player Link,Player Key,Team,Team Link,Position,Age,2026-27,2027-28,2028-29,2029-30,2030-31,Owner
-Aaron Gordon,https://www.spotrac.com/nba/player/_/id/15356/aaron-gordon,aaron-gordon,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,PF,31,$31978037,$34536280,$37094523,UFA,,BJ
+Aaron Gordon,https://www.spotrac.com/nba/player/_/id/15356/aaron-gordon,aaron-gordon,LA Clippers,https://www.spotrac.com/nba/la-clippers/yearly,PF,31,$32818618,$35376861,$37094523,UFA,,BJ
 Aaron Wiggins,https://www.spotrac.com/nba/player/_/id/74162/aaron-wiggins,aaron-wiggins,Atlanta Hawks,https://www.spotrac.com/nba/atlanta-hawks/yearly,SG,28,$9028038,$8168226,$8168226,UFA,,Colin
 Ace Bailey,https://www.spotrac.com/nba/player/_/id/98599/ace-bailey,ace-bailey,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,SF,20,$9523080,$9976560,$12640302,RFA,,Hil
 Aday Mara,https://www.spotrac.com/nba/player/_/id/107930/aday-mara,aday-mara,Oklahoma City Thunder,https://www.spotrac.com/nba/oklahoma-city-thunder/yearly,C,21,$5791680,$6081480,$6371160,$8779459,RFA,John
@@ -25,7 +25,7 @@ Bennett Stirtz,https://www.spotrac.com/nba/player/_/id/107939/bennett-stirtz,ben
 Bilal Coulibaly,https://www.spotrac.com/nba/player/_/id/82317/bilal-coulibaly,bilal-coulibaly,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,SF,22,$9240012,RFA,,,,Brandon
 Bobby Portis,https://www.spotrac.com/nba/player/_/id/17850/bobby-portis,bobby-portis,Miami Heat,https://www.spotrac.com/nba/miami-heat/yearly,PF,31,$14521414,$15597074,UFA,,,Robert
 Bogdan Bogdanovic,https://www.spotrac.com/nba/player/_/id/15379/bogdan-bogdanovic,bogdan-bogdanovic,Houston Rockets,https://www.spotrac.com/nba/houston-rockets/yearly,SG,34,$2449421,UFA,,,,Efrain
-Brandin Podziemski,https://www.spotrac.com/nba/player/_/id/84438/brandin-podziemski,brandin-podziemski,Golden State Warriors,https://www.spotrac.com/nba/golden-state-warriors/yearly,SG,23,$5679459,$18965518,$20482759,$22000000,$23517241,Sam
+Brandin Podziemski,https://www.spotrac.com/nba/player/_/id/84438/brandin-podziemski,brandin-podziemski,Golden State Warriors,https://www.spotrac.com/nba/golden-state-warriors/yearly,SG,23,$5679459,$18965518,$20482759,$22000000,$23517241,B-Har
 Brandon Ingram,https://www.spotrac.com/nba/player/_/id/20207/brandon-ingram,brandon-ingram,LA Clippers,https://www.spotrac.com/nba/la-clippers/yearly,SF,29,$40000000,$41904762,UFA,,,Brandon
 Brandon Miller,https://www.spotrac.com/nba/player/_/id/82197/brandon-miller,brandon-miller,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,SF,24,$15104626,$44000000,$41201600,$37905472,$40937910,Sam
 Brandon Williams,https://www.spotrac.com/nba/player/_/id/75136/brandon-williams,brandon-williams,Golden State Warriors,https://www.spotrac.com/nba/golden-state-warriors/yearly,PG,27,$2449421,UFA,,,,John
@@ -40,6 +40,7 @@ Cam Whitmore,https://www.spotrac.com/nba/player/_/id/82202/cam-whitmore,cam-whit
 Cameron Boozer,https://www.spotrac.com/nba/player/_/id/107919/cameron-boozer,cameron-boozer,Memphis Grizzlies,https://www.spotrac.com/nba/memphis-grizzlies/yearly,PF,19,$11849760,$12441840,$13034880,$16476089,RFA,Zack
 Cameron Carr,https://www.spotrac.com/nba/player/_/id/107940/cameron-carr,cameron-carr,Los Angeles Lakers,https://www.spotrac.com/nba/los-angeles-lakers/yearly,SG,22,$3315360,$3481080,$3646800,$6378253,RFA,Kyle
 Cameron Johnson,https://www.spotrac.com/nba/player/_/id/31568/cameron-johnson,cameron-johnson,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,SF,30,$23062500,UFA,,,,B-Har
+Cameron Thomas,https://www.spotrac.com/nba/player/_/id/74134/cameron-thomas,cameron-thomas,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,SG,25,$2175301,$3219451,UFA,,,Sam
 Carter Bryant,https://www.spotrac.com/nba/player/_/id/98614/carter-bryant,carter-bryant,San Antonio Spurs,https://www.spotrac.com/nba/san-antonio-spurs/yearly,SF,21,$5145360,$5390640,$7983539,RFA,,David
 Cason Wallace,https://www.spotrac.com/nba/player/_/id/82207/cason-wallace,cason-wallace,Oklahoma City Thunder,https://www.spotrac.com/nba/oklahoma-city-thunder/yearly,PG,23,$7420806,$23275862,$25137931,$27000000,$28862069,BJ
 Cedric Coward,https://www.spotrac.com/nba/player/_/id/98639/cedric-coward,cedric-coward,Memphis Grizzlies,https://www.spotrac.com/nba/memphis-grizzlies/yearly,SG,23,$6001080,$6286920,$8342743,RFA,,Brian
@@ -63,12 +64,11 @@ Daniss Jenkins,https://www.spotrac.com/nba/player/_/id/94498/daniss-jenkins,dani
 Danny Wolf,https://www.spotrac.com/nba/player/_/id/98616/danny-wolf,danny-wolf,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,PF,22,$2941440,$3081840,$5559640,RFA,,Efrain
 Darius Acuff Jr.,https://www.spotrac.com/nba/player/_/id/107922/darius-acuff-jr,darius-acuff,Sacramento Kings,https://www.spotrac.com/nba/sacramento-kings/yearly,PG,20,$8021640,$8422920,$8823600,$11205972,RFA,BJ
 Darius Garland,https://www.spotrac.com/nba/player/_/id/31562/darius-garland,darius-garland,LA Clippers,https://www.spotrac.com/nba/la-clippers/yearly,PG,27,$42166510,$44886930,UFA,,,Zack
-DaRon Holmes II,https://www.spotrac.com/nba/player/_/id/91791/daron-holmes-ii,daron-holmes,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,PF,24,$3372120,RFA,RFA,,,B-Har
+DaRon Holmes II,https://www.spotrac.com/nba/player/_/id/91791/daron-holmes-ii,daron-holmes,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,PF,24,$3372120,UFA,,,,B-Har
 Darryn Peterson,https://www.spotrac.com/nba/player/_/id/107918/darryn-peterson,darryn-peterson,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,SG,20,$13195320,$13855320,$14515320,$18318335,RFA,John
 Davion Mitchell,https://www.spotrac.com/nba/player/_/id/74116/davion-mitchell,davion-mitchell,Miami Heat,https://www.spotrac.com/nba/miami-heat/yearly,PG,28,$12400000,UFA,,,,Zack
 Day'Ron Sharpe,https://www.spotrac.com/nba/player/_/id/74136/dayron-sharpe,dayron-sharpe,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,C,25,$10000000,$10000000,UFA,,,Brian
-Deandre Ayton,https://www.spotrac.com/nba/player/_/id/26967/deandre-ayton,deandre-ayton,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,C,28,$8104000,UFA,,,,Robert
-Dejounte Murray,https://www.spotrac.com/nba/player/_/id/20234/dejounte-murray,dejounte-murray,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,PG,30,$32785071,$30751504,UFA,,,Kyle
+Dejounte Murray,https://www.spotrac.com/nba/player/_/id/20234/dejounte-murray,dejounte-murray,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,PG,30,$32785071,$30751504,UFA,,,Kyle
 DeMar DeRozan,https://www.spotrac.com/nba/player/_/id/6327/demar-derozan,demar-derozan,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,SF,37,$2449421,UFA,,,,Efrain
 Deni Avdija,https://www.spotrac.com/nba/player/_/id/70651/deni-avdija,deni-avdija,Portland Trail Blazers,https://www.spotrac.com/nba/portland-trail-blazers/yearly,SF,26,$13125000,$11875000,UFA,,,Brandon
 Dereck Lively II,https://www.spotrac.com/nba/player/_/id/82272/dereck-lively-ii,dereck-lively,Dallas Mavericks,https://www.spotrac.com/nba/dallas-mavericks/yearly,C,22,$7239131,RFA,,,,Zack
@@ -105,7 +105,7 @@ Jakob Poeltl,https://www.spotrac.com/nba/player/_/id/20214/jakob-poeltl,jakob-po
 Ja'Kobi Gillespie,https://www.spotrac.com/nba/player/_/id/108433/jakobi-gillespie,jakobi-gillespie,San Antonio Spurs,https://www.spotrac.com/nba/san-antonio-spurs/yearly,SG,22,Two-Way,,,,,Stein
 Jalen Brunson,https://www.spotrac.com/nba/player/_/id/26999/jalen-brunson,jalen-brunson,New York Knicks,https://www.spotrac.com/nba/new-york-knicks/yearly,PG,30,$37739521,$40535041,$43330561,UFA,,Hil
 Jalen Duren,https://www.spotrac.com/nba/player/_/id/78116/jalen-duren,jalen-duren,Detroit Pistons,https://www.spotrac.com/nba/detroit-pistons/yearly,C,23,$40160643,$36947792,$38955824,$40963856,$42971885,David
-Jalen Green,https://www.spotrac.com/nba/player/_/id/74109/jalen-green,jalen-green,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,SG,24,$36251166,$36000000,UFA,,,Hil
+Jalen Green,https://www.spotrac.com/nba/player/_/id/74109/jalen-green,jalen-green,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SG,24,$36251166,$36000000,UFA,,,Hil
 Jalen Johnson,https://www.spotrac.com/nba/player/_/id/74127/jalen-johnson,jalen-johnson,Atlanta Hawks,https://www.spotrac.com/nba/atlanta-hawks/yearly,SF,25,$30000000,$30000000,$30000000,$30000000,UFA,Stein
 Jalen Smith,https://www.spotrac.com/nba/player/_/id/70652/jalen-smith,jalen-smith,Chicago Bulls,https://www.spotrac.com/nba/chicago-bulls/yearly,C,26,$9428571,UFA,,,,Will
 Jalen Williams,https://www.spotrac.com/nba/player/_/id/78126/jalen-williams,jalen-williams,Oklahoma City Thunder,https://www.spotrac.com/nba/oklahoma-city-thunder/yearly,SF,25,$41240250,$44539470,$47838690,$51137910,$54437130,Stein
@@ -125,12 +125,12 @@ Jerami Grant,https://www.spotrac.com/nba/player/_/id/15391/jerami-grant,jerami-g
 Jeremiah Fears,https://www.spotrac.com/nba/player/_/id/98603/jeremiah-fears,jeremiah-fears,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,PG,20,$7896240,$8271960,$10505389,RFA,,Robert
 Joan Beringer,https://www.spotrac.com/nba/player/_/id/98624/joan-beringer,joan-beringer,Minnesota Timberwolves,https://www.spotrac.com/nba/minnesota-timberwolves/yearly,C,20,$4411200,$4621200,$7098163,RFA,,Stein
 Joel Embiid,https://www.spotrac.com/nba/player/_/id/15355/joel-embiid,joel-embiid,Philadelphia 76ers,https://www.spotrac.com/nba/philadelphia-76ers/yearly,C,32,$57985752,$62624612,$67263472,UFA,,Brian
-Jonathan Kuminga,https://www.spotrac.com/nba/player/_/id/74114/jonathan-kuminga,jonathan-kuminga,Minnesota Timberwolves,https://www.spotrac.com/nba/minnesota-timberwolves/yearly,PF,24,$6064000,$6367200,UFA,,,Sam
-Jordan Poole,https://www.spotrac.com/nba/player/_/id/31587/jordan-poole,jordan-poole,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SG,27,$34044642,UFA,,,,B-Har
+Jordan Poole,https://www.spotrac.com/nba/player/_/id/31587/jordan-poole,jordan-poole,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,SG,27,$34044642,UFA,,,,B-Har
 Josh Giddey,https://www.spotrac.com/nba/player/_/id/74113/josh-giddey,josh-giddey,Chicago Bulls,https://www.spotrac.com/nba/chicago-bulls/yearly,PG,24,$25000000,$25000000,$25000000,UFA,,Sam
 Jrue Holiday,https://www.spotrac.com/nba/player/_/id/6316/jrue-holiday,jrue-holiday,Portland Trail Blazers,https://www.spotrac.com/nba/portland-trail-blazers/yearly,SG,36,$34800000,$37200000,UFA,,,Brian
 Julius Randle,https://www.spotrac.com/nba/player/_/id/15359/julius-randle,julius-randle,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,PF,32,$33333334,$35802468,UFA,,,Robert
 Justin Champagnie,https://www.spotrac.com/nba/player/_/id/74240/justin-champagnie,justin-champagnie,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,SF,25,$2667944,$3005085,UFA,,,Colin
+Jusuf Nurkic,https://www.spotrac.com/nba/player/_/id/15368/jusuf-nurkic,jusuf-nurkic,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,C,32,$11458333,$10541667,UFA,,,Sam
 Karl-Anthony Towns,https://www.spotrac.com/nba/player/_/id/17829/karl-anthony-towns,karl-anthony-towns,New York Knicks,https://www.spotrac.com/nba/new-york-knicks/yearly,C,31,$57078728,$61015192,UFA,,,Efrain
 Karlo Matkovic,https://www.spotrac.com/nba/player/_/id/78144/karlo-matkovic,karlo-matkovic,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,PF,25,$2296271,RFA,,,,John
 Kasparas Jakucionis,https://www.spotrac.com/nba/player/_/id/98605/kasparas-jakucionis,kasparas-jakucionis,Milwaukee Bucks,https://www.spotrac.com/nba/milwaukee-bucks/yearly,PG,20,$3841680,$4024440,$6205687,RFA,,Brian
@@ -143,6 +143,7 @@ Kevin Porter Jr.,https://www.spotrac.com/nba/player/_/id/31589/kevin-porter-jr,k
 Keyonte George,https://www.spotrac.com/nba/player/_/id/82209/keyonte-george,keyonte-george,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,SG,23,$6563925,$28703704,$29851852,$31000000,$32148148,Stein
 Khaman Maluach,https://www.spotrac.com/nba/player/_/id/98606/khaman-maluach,khaman-maluach,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,C,20,$6316680,$6617160,$8436880,RFA,,Zack
 Kingston Flemings,https://www.spotrac.com/nba/player/_/id/107923/kingston-flemings,kingston-flemings,Atlanta Hawks,https://www.spotrac.com/nba/atlanta-hawks/yearly,PG,20,$7348680,$7716120,$8083680,$10282441,RFA,Efrain
+Klay Thompson,https://www.spotrac.com/nba/player/_/id/8062/klay-thompson,klay-thompson,Miami Heat,https://www.spotrac.com/nba/miami-heat/yearly,SG,36,$5600000,$5880000,UFA,,,Sam
 Koa Peat,https://www.spotrac.com/nba/player/_/id/107938/koa-peat,koa-peat,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,PF,20,$2926800,$3073080,$3219840,$5811811,RFA,Stein
 Kon Knueppel,https://www.spotrac.com/nba/player/_/id/98602/kon-knueppel,kon-knueppel,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,SF,21,$10516560,$11017560,$13937214,RFA,,Kyle
 Kyle Filipowski,https://www.spotrac.com/nba/player/_/id/91757/kyle-filipowski,kyle-filipowski,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,PF,23,$3000000,$3000000,RFA,,,Brandon
@@ -158,7 +159,7 @@ Liam McNeeley,https://www.spotrac.com/nba/player/_/id/98608/liam-mcneeley,liam-m
 Luguentz Dort,https://www.spotrac.com/nba/player/_/id/33033/luguentz-dort,luguentz-dort,Atlanta Hawks,https://www.spotrac.com/nba/atlanta-hawks/yearly,SG,27,$17722222,UFA,,,,BJ
 Luka Doncic,https://www.spotrac.com/nba/player/_/id/26969/luka-doncic,luka-doncic,Los Angeles Lakers,https://www.spotrac.com/nba/los-angeles-lakers/yearly,PG,27,$49488300,$53447364,$57406428,UFA,,David
 Luka Garza,https://www.spotrac.com/nba/player/_/id/74159/luka-garza,luka-garza,Boston Celtics,https://www.spotrac.com/nba/boston-celtics/yearly,C,28,$2801346,UFA,,,,B-Har
-Malik Monk,https://www.spotrac.com/nba/player/_/id/23606/malik-monk,malik-monk,Sacramento Kings,https://www.spotrac.com/nba/sacramento-kings/yearly,SG,28,$20190035,$21582451,UFA,,,Sam
+Malik Monk,https://www.spotrac.com/nba/player/_/id/23606/malik-monk,malik-monk,Sacramento Kings,https://www.spotrac.com/nba/sacramento-kings/yearly,SG,28,$20190035,$21582451,UFA,,,B-Har
 Mario Hezonja,https://www.spotrac.com/nba/player/_/id/17833/mario-hezonja,mario-hezonja,Cleveland Cavaliers,https://www.spotrac.com/nba/cleveland-cavaliers/yearly,SF,31,$2449421,UFA,,,,Efrain
 Mark Williams,https://www.spotrac.com/nba/player/_/id/78121/mark-williams,mark-williams,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,C,25,$11728395,$12666667,$13604938,UFA,,Brian
 Marvin Bagley III,https://www.spotrac.com/nba/player/_/id/26968/marvin-bagley-iii,marvin-bagley,Denver Nuggets,https://www.spotrac.com/nba/denver-nuggets/yearly,C,27,$2449421,UFA,,,,Andrew
@@ -166,13 +167,12 @@ Matas Buzelis,https://www.spotrac.com/nba/player/_/id/91738/matas-buzelis,matas-
 Max Strus,https://www.spotrac.com/nba/player/_/id/32411/max-strus,max-strus,LA Clippers,https://www.spotrac.com/nba/la-clippers/yearly,SG,30,$16660836,UFA,,,,Zack
 Maxime Raynaud,https://www.spotrac.com/nba/player/_/id/98635/maxime-raynaud,maxime-raynaud,Sacramento Kings,https://www.spotrac.com/nba/sacramento-kings/yearly,C,23,$2150918,$2525901,RFA,,,BJ
 Meleek Thomas,https://www.spotrac.com/nba/player/_/id/107945/meleek-thomas,meleek-thomas,Cleveland Cavaliers,https://www.spotrac.com/nba/cleveland-cavaliers/yearly,SG,20,$1357763,$2294370,$2694363,$2918152,UFA,Stein
-Michael Porter Jr.,https://www.spotrac.com/nba/player/_/id/26980/michael-porter-jr,michael-porter,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,SF,28,$40806150,UFA,,,,Zack
+Michael Porter Jr.,https://www.spotrac.com/nba/player/_/id/26980/michael-porter-jr,michael-porter,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SF,28,$40806150,UFA,,,,Zack
 Mikal Bridges,https://www.spotrac.com/nba/player/_/id/26976/mikal-bridges,mikal-bridges,New York Knicks,https://www.spotrac.com/nba/new-york-knicks/yearly,SG,30,$33482145,$36160714,$38839285,$41517856,UFA,David
 Mikel Brown Jr.,https://www.spotrac.com/nba/player/_/id/107925/mikel-brown-jr,mikel-brown,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,SG,20,$8787000,$9226440,$9666000,$12256488,RFA,Brian
 Miles Bridges,https://www.spotrac.com/nba/player/_/id/26978/miles-bridges,miles-bridges,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,PF,28,$22826087,UFA,,,,Andrew
-Mohamed Bamba,https://www.spotrac.com/nba/player/_/id/26972/mohamed-bamba,mohamed-bamba,Utah Jazz,https://www.spotrac.com/nba/utah-jazz/yearly,C,28,$3506659,$3700320,UFA,,,Robert
 Morez Johnson Jr.,https://www.spotrac.com/nba/player/_/id/107942/morez-johnson-jr,morez-johnson,Dallas Mavericks,https://www.spotrac.com/nba/dallas-mavericks/yearly,C,21,$6754800,$7093080,$7430640,$9466636,RFA,Brian
-Moussa Diabate,https://www.spotrac.com/nba/player/_/id/78154/moussa-diabate,moussa-diabate,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,C,25,$2461462,UFA,,,,Sam
+Moussa Diabate,https://www.spotrac.com/nba/player/_/id/78154/moussa-diabate,moussa-diabate,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,C,25,$2461462,UFA,,,,B-Har
 Nah'Shon Hyland,https://www.spotrac.com/nba/player/_/id/74133/nahshon-hyland,nahshon-hyland,Minnesota Timberwolves,https://www.spotrac.com/nba/minnesota-timberwolves/yearly,PG,26,$2449421,UFA,,,,Will
 Nate Ament,https://www.spotrac.com/nba/player/_/id/107924/nate-ament,nate-ament,Milwaukee Bucks,https://www.spotrac.com/nba/milwaukee-bucks/yearly,PF,20,$5502000,$5777280,$6052200,$8648594,RFA,Robert
 Naz Reid,https://www.spotrac.com/nba/player/_/id/32045/naz-reid,naz-reid,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,PF,27,$23275862,$25000000,$26724138,$28448276,UFA,Kyle
@@ -185,6 +185,7 @@ Nolan Traore,https://www.spotrac.com/nba/player/_/id/98615/nolan-traore,nolan-tr
 Norman Powell,https://www.spotrac.com/nba/player/_/id/17874/norman-powell,norman-powell,Chicago Bulls,https://www.spotrac.com/nba/chicago-bulls/yearly,SG,33,$21500000,$22575000,UFA,,,Brandon
 Obi Toppin,https://www.spotrac.com/nba/player/_/id/70650/obi-toppin,obi-toppin,Indiana Pacers,https://www.spotrac.com/nba/indiana-pacers/yearly,PF,28,$15000000,$16025000,UFA,,,Andrew
 Onyeka Okongwu,https://www.spotrac.com/nba/player/_/id/70648/onyeka-okongwu,onyeka-okongwu,Atlanta Hawks,https://www.spotrac.com/nba/atlanta-hawks/yearly,C,26,$16120000,$16880000,UFA,,,Stein
+Oscar Tshiebwe,https://www.spotrac.com/nba/player/_/id/84732/oscar-tshiebwe,oscar-tshiebwe,Houston Rockets,https://www.spotrac.com/nba/houston-rockets/yearly,PF,27,$0,,,,,Sam
 Oso Ighodaro,https://www.spotrac.com/nba/player/_/id/93953/oso-ighodaro,oso-ighodaro,Phoenix Suns,https://www.spotrac.com/nba/phoenix-suns/yearly,C,24,$2296271,$2486995,$8950618,$9666667,$10382715,John
 Ousmane Dieng,https://www.spotrac.com/nba/player/_/id/78118/ousmane-dieng,ousmane-dieng,Milwaukee Bucks,https://www.spotrac.com/nba/milwaukee-bucks/yearly,SF,23,$5750000,$5750000,$5750000,UFA,,BJ
 Paolo Banchero,https://www.spotrac.com/nba/player/_/id/78110/paolo-banchero,paolo-banchero,Orlando Magic,https://www.spotrac.com/nba/orlando-magic/yearly,PF,24,$41240250,$44539470,$47838690,$51137910,$54437130,Zack
@@ -197,7 +198,7 @@ Robert Williams III,https://www.spotrac.com/nba/player/_/id/26993/robert-william
 Ron Holland II,https://www.spotrac.com/nba/player/_/id/91751/ron-holland-ii,ron-holland,Detroit Pistons,https://www.spotrac.com/nba/detroit-pistons/yearly,SF,21,$9069600,$11491183,RFA,,,David
 Ryan Kalkbrenner,https://www.spotrac.com/nba/player/_/id/98627/ryan-kalkbrenner,ryan-kalkbrenner,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,C,25,$2411090,$2525901,$2735698,UFA,,Sam
 Ryan Rollins,https://www.spotrac.com/nba/player/_/id/78155/ryan-rollins,ryan-rollins,Milwaukee Bucks,https://www.spotrac.com/nba/milwaukee-bucks/yearly,PG,24,$4000000,$4000000,UFA,,,Hil
-Saddiq Bey,https://www.spotrac.com/nba/player/_/id/70661/saddiq-bey,saddiq-bey,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SF,27,$6557080,$20108695,$18500000,$16891305,,Kyle
+Saddiq Bey,https://www.spotrac.com/nba/player/_/id/70661/saddiq-bey,saddiq-bey,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SF,27,$6557080,$20108695,$18500000,$16891305,UFA,Kyle
 Sandro Mamukelashvili,https://www.spotrac.com/nba/player/_/id/74161/sandro-mamukelashvili,sandro-mamukelashvili,Los Angeles Lakers,https://www.spotrac.com/nba/los-angeles-lakers/yearly,C,27,$13000000,$12350000,$13000000,$13650000,UFA,Will
 Santi Aldama,https://www.spotrac.com/nba/player/_/id/74137/santi-aldama,santi-aldama,Dallas Mavericks,https://www.spotrac.com/nba/dallas-mavericks/yearly,PF,26,$17007043,$17007043,UFA,,,B-Har
 Scoot Henderson,https://www.spotrac.com/nba/player/_/id/82198/scoot-henderson,scoot-henderson,Portland Trail Blazers,https://www.spotrac.com/nba/portland-trail-blazers/yearly,PG,22,$13585523,RFA,,,,Andrew
@@ -210,14 +211,16 @@ Stephon Castle,https://www.spotrac.com/nba/player/_/id/91750/stephon-castle,step
 Tari Eason,https://www.spotrac.com/nba/player/_/id/78123/tari-eason,tari-eason,Houston Rockets,https://www.spotrac.com/nba/houston-rockets/yearly,PF,25,$14053356,$15177624,$16301892,$17426160,$18550428,Hil
 Tarris Reed Jr.,https://www.spotrac.com/nba/player/_/id/107959/tarris-reed-jr,tarris-reed,San Antonio Spurs,https://www.spotrac.com/nba/san-antonio-spurs/yearly,C,23,$3076920,$3230520,$3384480,$6102218,RFA,John
 Taylor Hendricks,https://www.spotrac.com/nba/player/_/id/82205/taylor-hendricks,taylor-hendricks,Memphis Grizzlies,https://www.spotrac.com/nba/memphis-grizzlies/yearly,PF,23,$7805900,RFA,,,,BJ
+Thomas Bryant,https://www.spotrac.com/nba/player/_/id/23643/thomas-bryant,thomas-bryant,Cleveland Cavaliers,https://www.spotrac.com/nba/cleveland-cavaliers/yearly,C,29,$2449421,UFA,,,,Robert
 Thomas Sorber,https://www.spotrac.com/nba/player/_/id/98621/thomas-sorber,thomas-sorber,Oklahoma City Thunder,https://www.spotrac.com/nba/oklahoma-city-thunder/yearly,C,21,$4887720,$5120400,$7849573,RFA,,Sam
 Tidjane Salaun,https://www.spotrac.com/nba/player/_/id/91756/tidjane-salaun,tidjane-salaun,Charlotte Hornets,https://www.spotrac.com/nba/charlotte-hornets/yearly,PF,21,$8237880,RFA,RFA,,,Efrain
 T.J. McConnell,https://www.spotrac.com/nba/player/_/id/18252/tj-mcconnell,tj-mcconnell,Indiana Pacers,https://www.spotrac.com/nba/indiana-pacers/yearly,PG,34,$11000000,$11800000,$11800000,UFA,,Brandon
+Tolu Smith III,https://www.spotrac.com/nba/player/_/id/95591/tolu-smith-iii,tolu-smith,Detroit Pistons,https://www.spotrac.com/nba/detroit-pistons/yearly,F,26,$2411090,RFA,,,,Robert
 Trae Young,https://www.spotrac.com/nba/player/_/id/26971/trae-young,trae-young,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,PG,28,$49488300,$50478066,$54437130,$58396194,UFA,Zack
 Tre Johnson,https://www.spotrac.com/nba/player/_/id/98601/tre-johnson,tre-johnson,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,SG,20,$8649600,$9061680,$11490211,RFA,,Will
 Tre Jones,https://www.spotrac.com/nba/player/_/id/70683/tre-jones,tre-jones,Chicago Bulls,https://www.spotrac.com/nba/chicago-bulls/yearly,PG,27,$8000000,$8000000,UFA,,,Will
 Trey Lyles,https://www.spotrac.com/nba/player/_/id/17840/trey-lyles,trey-lyles,Minnesota Timberwolves,https://www.spotrac.com/nba/minnesota-timberwolves/yearly,PF,31,$2449421,UFA,,,,Robert
-Trey Murphy III,https://www.spotrac.com/nba/player/_/id/74124/trey-murphy-iii,trey-murphy,New Orleans Pelicans,https://www.spotrac.com/nba/new-orleans-pelicans/yearly,SF,26,$27000000,$29000000,$31000000,UFA,,Stein
+Trey Murphy III,https://www.spotrac.com/nba/player/_/id/74124/trey-murphy-iii,trey-murphy,Brooklyn Nets,https://www.spotrac.com/nba/brooklyn-nets/yearly,SF,26,$27000000,$29000000,$31000000,UFA,,Stein
 Tristan Da Silva,https://www.spotrac.com/nba/player/_/id/91759/tristan-da-silva,tristan-da-silva,Orlando Magic,https://www.spotrac.com/nba/orlando-magic/yearly,SF,25,$3991200,$6138466,RFA,,,David
 Ty Jerome,https://www.spotrac.com/nba/player/_/id/31582/ty-jerome,ty-jerome,Memphis Grizzlies,https://www.spotrac.com/nba/memphis-grizzlies/yearly,PG,29,$9220050,$9659100,UFA,,,Brandon
 Tyler Herro,https://www.spotrac.com/nba/player/_/id/31570/tyler-herro,tyler-herro,Milwaukee Bucks,https://www.spotrac.com/nba/milwaukee-bucks/yearly,SG,27,$33000000,UFA,,,,Sam
@@ -225,7 +228,7 @@ Tyrese Haliburton,https://www.spotrac.com/nba/player/_/id/70654/tyrese-haliburto
 Tyrese Maxey,https://www.spotrac.com/nba/player/_/id/70663/tyrese-maxey,tyrese-maxey,Philadelphia 76ers,https://www.spotrac.com/nba/philadelphia-76ers/yearly,PG,26,$40770520,$43582280,$46394040,UFA,,Stein
 Victor Wembanyama,https://www.spotrac.com/nba/player/_/id/82196/victor-wembanyama,victor-wembanyama,San Antonio Spurs,https://www.spotrac.com/nba/san-antonio-spurs/yearly,C,23,$16868246,$44000000,$47520000,$51040000,$54560000,Andrew
 VJ Edgecombe,https://www.spotrac.com/nba/player/_/id/98600/vj-edgecombe,vj-edgecombe,Philadelphia 76ers,https://www.spotrac.com/nba/philadelphia-76ers/yearly,SG,21,$11663880,$12219840,$15445878,RFA,,John
-Walker Kessler,https://www.spotrac.com/nba/player/_/id/78133/walker-kessler,walker-kessler,Los Angeles Lakers,https://www.spotrac.com/nba/los-angeles-lakers/yearly,C,25,$30108821,$31614262,$33119703,$34625144,UFA,B-Har
+Walker Kessler,https://www.spotrac.com/nba/player/_/id/78133/walker-kessler,walker-kessler,Los Angeles Lakers,https://www.spotrac.com/nba/los-angeles-lakers/yearly,C,25,$30108821,$31614262,$33119703,$34625144,UFA,Sam
 Will Riley,https://www.spotrac.com/nba/player/_/id/98622/will-riley,will-riley,Washington Wizards,https://www.spotrac.com/nba/washington-wizards/yearly,SF,20,$3688320,$3864000,$6155352,RFA,,Andrew
 Yang Hansen,https://www.spotrac.com/nba/player/_/id/99184/yang-hansen,yang-hansen,Portland Trail Blazers,https://www.spotrac.com/nba/portland-trail-blazers/yearly,C,21,$4643520,$4864920,$7462788,RFA,,BJ
 Yaxel Lendeborg,https://www.spotrac.com/nba/player/_/id/98632/yaxel-lendeborg,yaxel-lendeborg,Golden State Warriors,https://www.spotrac.com/nba/golden-state-warriors/yearly,SF,24,$6096240,$6401280,$6706200,$8899128,RFA,Robert
